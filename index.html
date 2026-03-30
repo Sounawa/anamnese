@@ -1,0 +1,1477 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anamnèse Spirituelle</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(to bottom, #fffbeb, #fef3c7);
+            min-height: 100vh;
+            color: #1f2937;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #e5e7eb;
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo {
+            width: 40px;
+            height: 40px;
+            color: #d97706;
+        }
+
+        .header-title h1 {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: #92400e;
+        }
+
+        .header-title p {
+            font-size: 0.75rem;
+            color: #6b7280;
+        }
+
+        /* Progress */
+        .progress-container {
+            background: white;
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.875rem;
+            color: #6b7280;
+            margin-bottom: 0.5rem;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: #e5e7eb;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 1rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #d97706;
+            transition: width 0.3s ease;
+        }
+
+        .step-buttons {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .step-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 2px solid #e5e7eb;
+            background: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.875rem;
+            transition: all 0.2s;
+        }
+
+        .step-btn.active {
+            background: #d97706;
+            border-color: #d97706;
+            color: white;
+        }
+
+        .step-btn.completed {
+            background: #fbbf24;
+            border-color: #fbbf24;
+            color: white;
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 0.5rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+        }
+
+        .card-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .card-header.anger { background: linear-gradient(to right, #fef2f2, #fee2e2); border-left: 4px solid #ef4444; }
+        .card-header.fear { background: linear-gradient(to right, #faf5ff, #f3e8ff); border-left: 4px solid #a855f7; }
+        .card-header.sadness { background: linear-gradient(to right, #eff6ff, #dbeafe); border-left: 4px solid #3b82f6; }
+        .card-header.obsession { background: linear-gradient(to right, #ecfdf5, #d1fae5); border-left: 4px solid #10b981; }
+        .card-header.spiritual { background: linear-gradient(to right, #fffbeb, #fef3c7); border-left: 4px solid #f59e0b; }
+        .card-header.lifestyle { background: linear-gradient(to right, #ecfeff, #cffafe); border-left: 4px solid #06b6d4; }
+        .card-header.summary { background: linear-gradient(to right, #f0fdf4, #dcfce7); border-left: 4px solid #22c55e; }
+
+        .card-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card-title.anger { color: #dc2626; }
+        .card-title.fear { color: #9333ea; }
+        .card-title.sadness { color: #2563eb; }
+        .card-title.obsession { color: #059669; }
+        .card-title.spiritual { color: #d97706; }
+        .card-title.lifestyle { color: #0891b2; }
+        .card-title.summary { color: #16a34a; }
+
+        .card-description {
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group:last-child {
+            margin-bottom: 0;
+        }
+
+        label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: #374151;
+        }
+
+        .form-description {
+            font-size: 0.75rem;
+            color: #6b7280;
+            margin-top: 0.25rem;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.375rem;
+            font-size: 0.875rem;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #d97706;
+            box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.1);
+        }
+
+        textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        /* Slider */
+        .slider-container {
+            padding: 0.5rem 0;
+        }
+
+        .slider-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            color: #6b7280;
+            margin-top: 0.25rem;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            height: 8px;
+            border-radius: 4px;
+            background: #e5e7eb;
+            appearance: none;
+            cursor: pointer;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #d97706;
+            cursor: pointer;
+        }
+
+        .slider-value {
+            text-align: center;
+            font-weight: 600;
+            color: #d97706;
+            margin-top: 0.25rem;
+        }
+
+        /* Radio & Checkbox */
+        .radio-group,
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .radio-item,
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem;
+            border-radius: 0.375rem;
+            cursor: pointer;
+        }
+
+        .radio-item:hover,
+        .checkbox-item:hover {
+            background: #f9fafb;
+        }
+
+        input[type="radio"],
+        input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #d97706;
+        }
+
+        /* Navigation Buttons */
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.375rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: none;
+        }
+
+        .btn-outline {
+            background: white;
+            border: 1px solid #d1d5db;
+            color: #374151;
+        }
+
+        .btn-outline:hover {
+            background: #f9fafb;
+        }
+
+        .btn-primary {
+            background: #d97706;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #b45309;
+        }
+
+        .btn-success {
+            background: #059669;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #047857;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Summary */
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        @media (min-width: 640px) {
+            .summary-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .score-card {
+            padding: 1rem;
+            border-radius: 0.5rem;
+            text-align: center;
+        }
+
+        .score-card.anger { background: #fef2f2; border: 1px solid #fecaca; }
+        .score-card.fear { background: #faf5ff; border: 1px solid #e9d5ff; }
+        .score-card.sadness { background: #eff6ff; border: 1px solid #bfdbfe; }
+        .score-card.obsession { background: #ecfdf5; border: 1px solid #a7f3d0; }
+
+        .score-icon {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .score-label {
+            font-size: 0.75rem;
+            color: #6b7280;
+            margin-bottom: 0.25rem;
+        }
+
+        .score-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .score-badge.mild { background: #dcfce7; color: #166534; }
+        .score-badge.moderate { background: #fef9c3; color: #854d0e; }
+        .score-badge.severe { background: #fee2e2; color: #991b1b; }
+
+        /* Share Section - PROMINENT */
+        .share-section {
+            background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+            border: 2px solid #22c55e;
+            border-radius: 0.75rem;
+            padding: 2rem;
+            margin-top: 2rem;
+            text-align: center;
+        }
+
+        .share-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            color: #15803d;
+        }
+
+        .share-description {
+            font-size: 0.9rem;
+            color: #166534;
+            margin-bottom: 1.5rem;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .share-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .share-btn {
+            padding: 0.875rem 1.75rem;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.2s;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .share-btn.copy { 
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); 
+            color: white; 
+            border: none; 
+        }
+        .share-btn.copy:hover { 
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(59, 130, 246, 0.3);
+        }
+        
+        .share-btn.share { 
+            background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%); 
+            color: white; 
+            border: none; 
+        }
+        .share-btn.share:hover { 
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(34, 197, 94, 0.3);
+        }
+
+        .share-result {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background: white;
+            border-radius: 0.5rem;
+            font-size: 0.75rem;
+            white-space: pre-wrap;
+            max-height: 250px;
+            overflow-y: auto;
+            border: 1px solid #22c55e;
+            text-align: left;
+        }
+
+        .share-arrow {
+            font-size: 2rem;
+            animation: bounce 1s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: #1f2937;
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .toast.success {
+            background: #059669;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 1rem;
+            color: #6b7280;
+            font-size: 0.875rem;
+            border-top: 1px solid #e5e7eb;
+            margin-top: 2rem;
+            background: rgba(255, 255, 255, 0.8);
+        }
+
+        /* Hidden */
+        .hidden {
+            display: none !important;
+        }
+
+        /* Responsive */
+        @media (max-width: 640px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-buttons {
+                flex-direction: column;
+            }
+            
+            .btn {
+                justify-content: center;
+            }
+
+            .share-buttons {
+                flex-direction: column;
+            }
+
+            .share-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <svg class="logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+            </svg>
+            <div class="header-title">
+                <h1>Anamnèse Spirituelle</h1>
+                <p>Évaluation holistique du bien-être</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Intro Card -->
+        <div class="card" style="margin-top: 1.5rem;">
+            <div class="card-header spiritual">
+                <h2 class="card-title spiritual">
+                    <span>📋</span>
+                    Sustenance de l'Âme
+                </h2>
+                <p class="card-description">
+                    Approche traditionnelle de la santé mentale et spirituelle. 
+                    Répondez aux questions pour obtenir une évaluation complète.
+                </p>
+            </div>
+        </div>
+
+        <!-- Progress -->
+        <div class="progress-container" id="progressContainer">
+            <div class="progress-header">
+                <span>Progression</span>
+                <span id="progressPercent">12.5%</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width: 12.5%"></div>
+            </div>
+            <div class="step-buttons">
+                <button class="step-btn active" data-step="0" onclick="goToStep(0)">👤</button>
+                <button class="step-btn" data-step="1" onclick="goToStep(1)">🔥</button>
+                <button class="step-btn" data-step="2" onclick="goToStep(2)">⚡</button>
+                <button class="step-btn" data-step="3" onclick="goToStep(3)">🌧️</button>
+                <button class="step-btn" data-step="4" onclick="goToStep(4)">🧠</button>
+                <button class="step-btn" data-step="5" onclick="goToStep(5)">❤️</button>
+                <button class="step-btn" data-step="6" onclick="goToStep(6)">☀️</button>
+                <button class="step-btn" data-step="7" onclick="goToStep(7)">✨</button>
+            </div>
+        </div>
+
+        <!-- Form Steps -->
+        <form id="anamnesisForm">
+            <!-- Step 1: Client Info -->
+            <div class="step-content" data-step="0">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title"><span>👤</span> Informations du Client</h2>
+                        <p class="card-description">Informations de base pour identifier le client</p>
+                    </div>
+                    <div class="card-content">
+                        <div class="form-group">
+                            <label for="clientName">Nom du client (optionnel)</label>
+                            <input type="text" id="clientName" placeholder="Nom ou initiales">
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="clientAge">Âge</label>
+                                <input type="number" id="clientAge" placeholder="Âge" min="0" max="150">
+                            </div>
+                            <div class="form-group">
+                                <label for="clientGender">Genre</label>
+                                <select id="clientGender">
+                                    <option value="">Sélectionner</option>
+                                    <option value="male">Homme</option>
+                                    <option value="female">Femme</option>
+                                    <option value="other">Autre</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="clientOccupation">Occupation</label>
+                            <input type="text" id="clientOccupation" placeholder="Profession ou occupation">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="mainComplaint">Motif principal de consultation</label>
+                            <textarea id="mainComplaint" placeholder="Décrivez le motif principal de la consultation..."></textarea>
+                            <p class="form-description">Quelle est la raison principale qui vous amène aujourd'hui?</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 2: Anger -->
+            <div class="step-content hidden" data-step="1">
+                <div class="card">
+                    <div class="card-header anger">
+                        <h2 class="card-title anger"><span>🔥</span> Évaluation de la Colère</h2>
+                        <p class="card-description">La colère est l'un des quatre troubles psychologiques principaux.</p>
+                    </div>
+                    <div class="card-content">
+                        <div class="form-group">
+                            <label>Fréquence des épisodes de colère</label>
+                            <div class="slider-container">
+                                <input type="range" id="angerFrequency" min="0" max="10" value="5" oninput="updateSliderValue(this, 'angerFrequencyValue')">
+                                <div class="slider-value" id="angerFrequencyValue">5/10</div>
+                            </div>
+                            <div class="slider-labels">
+                                <span>Jamais (0)</span>
+                                <span>Constant (10)</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Intensité des colères</label>
+                            <div class="slider-container">
+                                <input type="range" id="angerIntensity" min="0" max="10" value="5" oninput="updateSliderValue(this, 'angerIntensityValue')">
+                                <div class="slider-value" id="angerIntensityValue">5/10</div>
+                            </div>
+                            <div class="slider-labels">
+                                <span>Très faible (0)</span>
+                                <span>Extrême (10)</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Durée des épisodes</label>
+                            <div class="slider-container">
+                                <input type="range" id="angerDuration" min="0" max="10" value="5" oninput="updateSliderValue(this, 'angerDurationValue')">
+                                <div class="slider-value" id="angerDurationValue">5/10</div>
+                            </div>
+                            <div class="slider-labels">
+                                <span>Très brève (0)</span>
+                                <span>Très longue (10)</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="angerTriggers">Ce qui déclenche la colère</label>
+                            <textarea id="angerTriggers" placeholder="Quelles situations, personnes ou événements déclenchent votre colère?"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="angerPhysicalSymptoms">Symptômes physiques pendant la colère</label>
+                            <textarea id="angerPhysicalSymptoms" placeholder="Ex: tremblements, sensation de chaleur, accélération du rythme cardiaque..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="angerRegret">
+                                <label for="angerRegret" style="margin-bottom: 0;">
+                                    Regret après les épisodes de colère
+                                </label>
+                            </div>
+                            <p class="form-description">Ressentez-vous du regret ou de la culpabilité après vos colères?</p>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="angerNotes">Notes additionnelles</label>
+                            <textarea id="angerNotes" placeholder="Autres observations sur la colère..."></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 3: Fear -->
+            <div class="step-content hidden" data-step="2">
+                <div class="card">
+                    <div class="card-header fear">
+                        <h2 class="card-title fear"><span>⚡</span> Évaluation de la Peur et Anxiété</h2>
+                        <p class="card-description">La peur normale se distingue de la terreur et de la panique.</p>
+                    </div>
+                    <div class="card-content">
+                        <div class="form-group">
+                            <label>Fréquence des épisodes de peur/anxiété</label>
+                            <div class="slider-container">
+                                <input type="range" id="fearFrequency" min="0" max="10" value="5" oninput="updateSliderValue(this, 'fearFrequencyValue')">
+                                <div class="slider-value" id="fearFrequencyValue">5/10</div>
+                            </div>
+                            <div class="slider-labels">
+                                <span>Jamais (0)</span>
+                                <span>Constant (10)</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Intensité de la peur</label>
+                            <div class="slider-container">
+                                <input type="range" id="fearIntensity" min="0" max="10" value="5" oninput="updateSliderValue(this, 'fearIntensityValue')">
+                                <div class="slider-value" id="fearIntensityValue">5/10</div>
+                            </div>
+                            <div class="slider-labels">
+                                <span>Légère inquiétude (0)</span>
+                                <span>Panique/terreur (10)</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="fearTypes">Types de peurs</label>
+                            <textarea id="fearTypes" placeholder="Ex: peur de la mort, phobies spécifiques, anxiété sociale, peur de l'avenir..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="fearTriggers">Déclencheurs de la peur</label>
+                            <textarea id="fearTriggers" placeholder="Quelles situations, pensées ou événements déclenchent votre peur?"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="fearPhysicalSymptoms">Symptômes physiques</label>
+                            <textarea id="fearPhysicalSymptoms" placeholder="Ex: palpitations, transpiration, tremblements, difficultés respiratoires..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="fearAvoidance">
+                                <label for="fearAvoidance" style="margin-bottom: 0;">
+                                    Évitement des situations effrayantes
+                                </label>
+                            </div>
+                            <p class="form-description">Évitez-vous des situations ou des lieux par peur?</p>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="fearNotes">Notes additionnelles</label>
+                            <textarea id="fearNotes" placeholder="Autres observations sur la peur et l'anxiété..."></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 4: Sadness -->
+            <div class="step-content hidden" data-step="3">
+                <div class="card">
+                    <div class="card-header sadness">
+                        <h2 class="card-title sadness"><span>🌧️</span> Évaluation de la Tristesse et Dépression</h2>
+                        <p class="card-description">Il est important de distinguer la dépression endogène de la dépression réactive.</p>
+                    </div>
+                    <div class="card-content">
+                        <div class="form-group">
+                            <label>Fréquence de la tristesse</label>
+                            <div class="slider-container">
+                                <input type="range" id="sadnessFrequency" min="0" max="10" value="5" oninput="updateSliderValue(this, 'sadnessFrequencyValue')">
+                                <div class="slider-value" id="sadnessFrequencyValue">5/10</div>
+                            </div>
+                            <div class="slider-labels">
+                                <span>Jamais (0)</span>
+                                <span>Constante (10)</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Intensité de la tristesse</label>
+                            <div class="slider-container">
+                                <input type="range" id="sadnessIntensity" min="0" max="10" value="5" oninput="updateSliderValue(this, 'sadnessIntensityValue')">
+                                <div class="slider-value" id="sadnessIntensityValue">5/10</div>
+                            </div>
+                            <div class="slider-labels">
+                                <span>Légère mélancolie (0)</span>
+                                <span>Désespoir profond (10)</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Type de dépression</label>
+                            <div class="radio-group">
+                                <label class="radio-item">
+                                    <input type="radio" name="sadnessType" value="normal" checked>
+                                    Tristesse normale - réaction temporaire
+                                </label>
+                                <label class="radio-item">
+                                    <input type="radio" name="sadnessType" value="reactive">
+                                    Dépression réactive - causée par un événement identifié
+                                </label>
+                                <label class="radio-item">
+                                    <input type="radio" name="sadnessType" value="endogenous">
+                                    Dépression endogène - sans cause apparente
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="sadnessCause">Cause identifiée (si applicable)</label>
+                            <textarea id="sadnessCause" placeholder="Ex: perte d'un être cher, échec professionnel..."></textarea>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="sadnessSleep">Problèmes de sommeil</label>
+                                <select id="sadnessSleep">
+                                    <option value="">Sélectionner</option>
+                                    <option value="none">Aucun problème</option>
+                                    <option value="insomnia">Insomnie</option>
+                                    <option value="hypersomnia">Hypersomnie</option>
+                                    <option value="early-wake">Réveil matinal précoce</option>
+                                    <option value="disturbed">Sommeil perturbé</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="sadnessAppetite">Problèmes d'appétit</label>
+                                <select id="sadnessAppetite">
+                                    <option value="">Sélectionner</option>
+                                    <option value="normal">Appétit normal</option>
+                                    <option value="decreased">Diminution de l'appétit</option>
+                                    <option value="increased">Augmentation de l'appétit</option>
+                                    <option value="lost">Perte d'appétit totale</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Niveau d'énergie</label>
+                            <div class="slider-container">
+                                <input type="range" id="sadnessEnergy" min="0" max="10" value="5" oninput="updateSliderValue(this, 'sadnessEnergyValue')">
+                                <div class="slider-value" id="sadnessEnergyValue">5/10</div>
+                            </div>
+                            <div class="slider-labels">
+                                <span>Épuisé (0)</span>
+                                <span>Très énergique (10)</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="sadnessHopelessness">
+                                <label for="sadnessHopelessness" style="margin-bottom: 0;">
+                                    Sentiment de désespoir
+                                </label>
+                            </div>
+                            <p class="form-description">Ressentez-vous que votre situation ne s'améliorera jamais?</p>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="sadnessNotes">Notes additionnelles</label>
+                            <textarea id="sadnessNotes" placeholder="Autres observations..."></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 5: Obsession -->
+            <div class="step-content hidden" data-step="4">
+                <div class="card">
+                    <div class="card-header obsession">
+                        <h2 class="card-title obsession"><span>🧠</span> Évaluation des Obsessions</h2>
+                        <p class="card-description">Les obsessions sont des pensées répétitives et intrusives.</p>
+                    </div>
+                    <div class="card-content">
+                        <div class="form-group">
+                            <label>Fréquence des pensées obsessionnelles</label>
+                            <div class="slider-container">
+                                <input type="range" id="obsessionFrequency" min="0" max="10" value="5" oninput="updateSliderValue(this, 'obsessionFrequencyValue')">
+                                <div class="slider-value" id="obsessionFrequencyValue">5/10</div>
+                            </div>
+                            <div class="slider-labels">
+                                <span>Jamais (0)</span>
+                                <span>Constantes (10)</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="obsessionTypes">Types d'obsessions</label>
+                            <textarea id="obsessionTypes" placeholder="Ex: peur de la contamination, doutes excessifs..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="obsessionContent">Contenu des pensées obsessionnelles</label>
+                            <textarea id="obsessionContent" placeholder="Décrivez le contenu de vos pensées..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="obsessionRituals">
+                                <label for="obsessionRituals" style="margin-bottom: 0;">
+                                    Présence de rituels ou compulsions
+                                </label>
+                            </div>
+                            <p class="form-description">Avez-vous des comportements répétitifs?</p>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Interférence avec la vie quotidienne</label>
+                            <div class="slider-container">
+                                <input type="range" id="obsessionInterference" min="0" max="10" value="5" oninput="updateSliderValue(this, 'obsessionInterferenceValue')">
+                                <div class="slider-value" id="obsessionInterferenceValue">5/10</div>
+                            </div>
+                            <div class="slider-labels">
+                                <span>Pas d'interférence (0)</span>
+                                <span>Interférence majeure (10)</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="obsessionNotes">Notes additionnelles</label>
+                            <textarea id="obsessionNotes" placeholder="Autres observations..."></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 6: Spiritual -->
+            <div class="step-content hidden" data-step="5">
+                <div class="card">
+                    <div class="card-header spiritual">
+                        <h2 class="card-title spiritual"><span>❤️</span> Santé Spirituelle</h2>
+                        <p class="card-description">La dimension spirituelle joue un rôle important dans le bien-être global.</p>
+                    </div>
+                    <div class="card-content">
+                        <div class="form-group">
+                            <label>Fréquence des pratiques spirituelles</label>
+                            <div class="radio-group">
+                                <label class="radio-item">
+                                    <input type="radio" name="prayerFrequency" value="never">
+                                    Jamais
+                                </label>
+                                <label class="radio-item">
+                                    <input type="radio" name="prayerFrequency" value="sometimes" checked>
+                                    Parfois
+                                </label>
+                                <label class="radio-item">
+                                    <input type="radio" name="prayerFrequency" value="regularly">
+                                    Régulièrement
+                                </label>
+                                <label class="radio-item">
+                                    <input type="radio" name="prayerFrequency" value="always">
+                                    Très souvent
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="meditationFrequency">Fréquence de la méditation</label>
+                            <select id="meditationFrequency">
+                                <option value="">Sélectionner</option>
+                                <option value="never">Jamais</option>
+                                <option value="rarely">Rarement</option>
+                                <option value="sometimes">Parfois</option>
+                                <option value="daily">Quotidiennement</option>
+                                <option value="frequently">Plusieurs fois par jour</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="spiritualPractices">Autres pratiques spirituelles</label>
+                            <textarea id="spiritualPractices" placeholder="Ex: méditation, lecture spirituelle, contemplation..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Niveau de bien-être spirituel</label>
+                            <div class="slider-container">
+                                <input type="range" id="spiritualWellbeing" min="0" max="10" value="5" oninput="updateSliderValue(this, 'spiritualWellbeingValue')">
+                                <div class="slider-value" id="spiritualWellbeingValue">5/10</div>
+                            </div>
+                            <div class="slider-labels">
+                                <span>Faible (0)</span>
+                                <span>Très fort (10)</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="spiritualNotes">Notes sur la vie spirituelle</label>
+                            <textarea id="spiritualNotes" placeholder="Comment votre vie spirituelle influence-t-elle votre bien-être?"></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 7: Lifestyle -->
+            <div class="step-content hidden" data-step="6">
+                <div class="card">
+                    <div class="card-header lifestyle">
+                        <h2 class="card-title lifestyle"><span>☀️</span> Mode de Vie</h2>
+                        <p class="card-description">L'exercice, le sommeil et l'environnement social sont essentiels.</p>
+                    </div>
+                    <div class="card-content">
+                        <div class="form-group">
+                            <label>Qualité du sommeil</label>
+                            <div class="slider-container">
+                                <input type="range" id="sleepQuality" min="0" max="10" value="5" oninput="updateSliderValue(this, 'sleepQualityValue')">
+                                <div class="slider-value" id="sleepQualityValue">5/10</div>
+                            </div>
+                            <div class="slider-labels">
+                                <span>Très mauvaise (0)</span>
+                                <span>Excellente (10)</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="exerciseFrequency">Fréquence de l'exercice physique</label>
+                            <select id="exerciseFrequency">
+                                <option value="">Sélectionner</option>
+                                <option value="never">Jamais</option>
+                                <option value="rarely">Rarement</option>
+                                <option value="sometimes">1-2 fois par semaine</option>
+                                <option value="regularly">3-4 fois par semaine</option>
+                                <option value="daily">Quotidiennement</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Soutien social</label>
+                            <div class="slider-container">
+                                <input type="range" id="socialSupport" min="0" max="10" value="5" oninput="updateSliderValue(this, 'socialSupportValue')">
+                                <div class="slider-value" id="socialSupportValue">5/10</div>
+                            </div>
+                            <div class="slider-labels">
+                                <span>Isolé (0)</span>
+                                <span>Fort soutien (10)</span>
+                            </div>
+                            <p class="form-description">Disposez-vous de personnes de confiance?</p>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Niveau de stress au travail/études</label>
+                            <div class="slider-container">
+                                <input type="range" id="workStress" min="0" max="10" value="5" oninput="updateSliderValue(this, 'workStressValue')">
+                                <div class="slider-value" id="workStressValue">5/10</div>
+                            </div>
+                            <div class="slider-labels">
+                                <span>Pas de stress (0)</span>
+                                <span>Stress intense (10)</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Satisfaction générale de la vie</label>
+                            <div class="slider-container">
+                                <input type="range" id="lifeSatisfaction" min="0" max="10" value="5" oninput="updateSliderValue(this, 'lifeSatisfactionValue')">
+                                <div class="slider-value" id="lifeSatisfactionValue">5/10</div>
+                            </div>
+                            <div class="slider-labels">
+                                <span>Très insatisfait (0)</span>
+                                <span>Très satisfait (10)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 8: Summary -->
+            <div class="step-content hidden" data-step="7">
+                <div class="card">
+                    <div class="card-header summary">
+                        <h2 class="card-title summary"><span>✨</span> Résumé de l'Anamnèse</h2>
+                        <p class="card-description">Vue d'ensemble des résultats</p>
+                    </div>
+                    <div class="card-content">
+                        <div class="form-row" style="margin-bottom: 1.5rem;">
+                            <div>
+                                <span style="color: #6b7280;">Client:</span>
+                                <span id="summaryName" style="margin-left: 0.5rem; font-weight: 500;">Non spécifié</span>
+                            </div>
+                            <div>
+                                <span style="color: #6b7280;">Âge:</span>
+                                <span id="summaryAge" style="margin-left: 0.5rem; font-weight: 500;">Non spécifié</span>
+                            </div>
+                        </div>
+
+                        <!-- Scores -->
+                        <div class="summary-grid">
+                            <div class="score-card anger">
+                                <div class="score-icon">🔥</div>
+                                <div class="score-label">Colère</div>
+                                <span class="score-badge" id="angerBadge">Modéré (5.0/10)</span>
+                            </div>
+                            <div class="score-card fear">
+                                <div class="score-icon">⚡</div>
+                                <div class="score-label">Peur</div>
+                                <span class="score-badge" id="fearBadge">Modéré (5.0/10)</span>
+                            </div>
+                            <div class="score-card sadness">
+                                <div class="score-icon">🌧️</div>
+                                <div class="score-label">Tristesse</div>
+                                <span class="score-badge" id="sadnessBadge">Modéré (5.0/10)</span>
+                            </div>
+                            <div class="score-card obsession">
+                                <div class="score-icon">🧠</div>
+                                <div class="score-label">Obsessions</div>
+                                <span class="score-badge" id="obsessionBadge">Modéré (5.0/10)</span>
+                            </div>
+                        </div>
+
+                        <!-- Main Complaint -->
+                        <div id="summaryComplaintContainer" class="hidden">
+                            <h4 style="font-weight: 500; margin-bottom: 0.5rem;">Motif principal de consultation</h4>
+                            <p id="summaryComplaint" style="color: #6b7280; background: #f3f4f6; padding: 0.75rem; border-radius: 0.5rem;"></p>
+                        </div>
+
+                        <!-- Share Section - PROMINENT -->
+                        <div class="share-section">
+                            <div class="share-arrow">👇</div>
+                            <h3 class="share-title">
+                                <span>📤</span> Partagez vos résultats
+                            </h3>
+                            <p class="share-description">
+                                <strong>Important:</strong> Ces données ne sont pas sauvegardées. 
+                                Pour conserver vos résultats, copiez-les ou partagez-les maintenant.
+                            </p>
+                            <div class="share-buttons">
+                                <button type="button" class="share-btn copy" onclick="copyResults()">
+                                    📋 Copier le résumé
+                                </button>
+                                <button type="button" class="share-btn share" onclick="shareResults()">
+                                    📤 Partager
+                                </button>
+                            </div>
+                            <div class="share-result hidden" id="shareResult"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <div class="nav-buttons" id="navButtons">
+                <button type="button" class="btn btn-outline" id="prevBtn" onclick="prevStep()" disabled>
+                    ← Précédent
+                </button>
+                <button type="button" class="btn btn-primary" id="nextBtn" onclick="nextStep()">
+                    Suivant →
+                </button>
+            </div>
+        </form>
+    </main>
+
+    <footer>
+        <p>Application d'anamnèse spirituelle</p>
+    </footer>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        let currentStep = 0;
+        const totalSteps = 8;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            updateProgress();
+        });
+
+        function updateSliderValue(slider, valueId) {
+            document.getElementById(valueId).textContent = slider.value + '/10';
+        }
+
+        function updateProgress() {
+            const percent = ((currentStep + 1) / totalSteps) * 100;
+            document.getElementById('progressPercent').textContent = Math.round(percent) + '%';
+            document.getElementById('progressFill').style.width = percent + '%';
+
+            // Update step buttons
+            document.querySelectorAll('.step-btn').forEach((btn, index) => {
+                btn.classList.remove('active', 'completed');
+                if (index === currentStep) {
+                    btn.classList.add('active');
+                } else if (index < currentStep) {
+                    btn.classList.add('completed');
+                }
+            });
+
+            // Update step content
+            document.querySelectorAll('.step-content').forEach((content, index) => {
+                content.classList.toggle('hidden', index !== currentStep);
+            });
+
+            // Update navigation buttons
+            document.getElementById('prevBtn').disabled = currentStep === 0;
+            
+            const nextBtn = document.getElementById('nextBtn');
+            if (currentStep === totalSteps - 1) {
+                nextBtn.classList.add('hidden');
+            } else {
+                nextBtn.classList.remove('hidden');
+            }
+
+            // Update summary if on last step
+            if (currentStep === totalSteps - 1) {
+                updateSummary();
+            }
+        }
+
+        function goToStep(step) {
+            currentStep = step;
+            updateProgress();
+        }
+
+        function nextStep() {
+            if (currentStep < totalSteps - 1) {
+                currentStep++;
+                updateProgress();
+                window.scrollTo(0, 0);
+            }
+        }
+
+        function prevStep() {
+            if (currentStep > 0) {
+                currentStep--;
+                updateProgress();
+                window.scrollTo(0, 0);
+            }
+        }
+
+        function updateSummary() {
+            // Client info
+            const name = document.getElementById('clientName').value || 'Non spécifié';
+            const age = document.getElementById('clientAge').value || 'Non spécifié';
+            document.getElementById('summaryName').textContent = name;
+            document.getElementById('summaryAge').textContent = age;
+
+            // Main complaint
+            const complaint = document.getElementById('mainComplaint').value;
+            if (complaint) {
+                document.getElementById('summaryComplaint').textContent = complaint;
+                document.getElementById('summaryComplaintContainer').classList.remove('hidden');
+            }
+
+            // Calculate scores
+            const angerScore = (
+                parseInt(document.getElementById('angerFrequency').value) +
+                parseInt(document.getElementById('angerIntensity').value) +
+                parseInt(document.getElementById('angerDuration').value)
+            ) / 3;
+
+            const fearScore = (
+                parseInt(document.getElementById('fearFrequency').value) +
+                parseInt(document.getElementById('fearIntensity').value)
+            ) / 2;
+
+            const sadnessScore = (
+                parseInt(document.getElementById('sadnessFrequency').value) +
+                parseInt(document.getElementById('sadnessIntensity').value) +
+                (10 - parseInt(document.getElementById('sadnessEnergy').value))
+            ) / 3;
+
+            const obsessionScore = (
+                parseInt(document.getElementById('obsessionFrequency').value) +
+                parseInt(document.getElementById('obsessionInterference').value)
+            ) / 2;
+
+            // Update badges
+            updateBadge('angerBadge', angerScore);
+            updateBadge('fearBadge', fearScore);
+            updateBadge('sadnessBadge', sadnessScore);
+            updateBadge('obsessionBadge', obsessionScore);
+        }
+
+        function updateBadge(elementId, score) {
+            const badge = document.getElementById(elementId);
+            let severity, className;
+            
+            if (score <= 3) {
+                severity = 'Léger';
+                className = 'mild';
+            } else if (score <= 6) {
+                severity = 'Modéré';
+                className = 'moderate';
+            } else {
+                severity = 'Sévère';
+                className = 'severe';
+            }
+
+            badge.textContent = `${severity} (${score.toFixed(1)}/10)`;
+            badge.className = 'score-badge ' + className;
+        }
+
+        function generateResultsText() {
+            const name = document.getElementById('clientName').value || 'Non spécifié';
+            const age = document.getElementById('clientAge').value || 'Non spécifié';
+            const gender = document.getElementById('clientGender').value || 'Non spécifié';
+            const occupation = document.getElementById('clientOccupation').value || 'Non spécifié';
+            const complaint = document.getElementById('mainComplaint').value || 'Non spécifié';
+
+            const angerScore = (
+                parseInt(document.getElementById('angerFrequency').value) +
+                parseInt(document.getElementById('angerIntensity').value) +
+                parseInt(document.getElementById('angerDuration').value)
+            ) / 3;
+
+            const fearScore = (
+                parseInt(document.getElementById('fearFrequency').value) +
+                parseInt(document.getElementById('fearIntensity').value)
+            ) / 2;
+
+            const sadnessScore = (
+                parseInt(document.getElementById('sadnessFrequency').value) +
+                parseInt(document.getElementById('sadnessIntensity').value) +
+                (10 - parseInt(document.getElementById('sadnessEnergy').value))
+            ) / 3;
+
+            const obsessionScore = (
+                parseInt(document.getElementById('obsessionFrequency').value) +
+                parseInt(document.getElementById('obsessionInterference').value)
+            ) / 2;
+
+            const getSeverity = (score) => {
+                if (score <= 3) return 'Léger';
+                if (score <= 6) return 'Modéré';
+                return 'Sévère';
+            };
+
+            const sadnessType = document.querySelector('input[name="sadnessType"]:checked')?.value || 'normal';
+            const prayerFreq = document.querySelector('input[name="prayerFrequency"]:checked')?.value || 'sometimes';
+
+            const text = `
+══════════════════════════════════════════
+       ANAMNÈSE SPIRITUELLE
+══════════════════════════════════════════
+
+📅 Date: ${new Date().toLocaleDateString('fr-FR', { year: 'numeric', month: 'long', day: 'numeric' })}
+🕐 Heure: ${new Date().toLocaleTimeString('fr-FR')}
+
+┌─────────────────────────────────────────
+│ INFORMATIONS CLIENT
+├─────────────────────────────────────────
+│ Nom: ${name}
+│ Âge: ${age}
+│ Genre: ${gender === 'male' ? 'Homme' : gender === 'female' ? 'Femme' : gender}
+│ Occupation: ${occupation}
+│ Motif: ${complaint}
+└─────────────────────────────────────────
+
+┌─────────────────────────────────────────
+│ ÉVALUATION DES TROUBLES
+├─────────────────────────────────────────
+│ 🔥 Colère: ${getSeverity(angerScore)} (${angerScore.toFixed(1)}/10)
+│    - Fréquence: ${document.getElementById('angerFrequency').value}/10
+│    - Intensité: ${document.getElementById('angerIntensity').value}/10
+│    - Durée: ${document.getElementById('angerDuration').value}/10
+│
+│ ⚡ Peur/Anxiété: ${getSeverity(fearScore)} (${fearScore.toFixed(1)}/10)
+│    - Fréquence: ${document.getElementById('fearFrequency').value}/10
+│    - Intensité: ${document.getElementById('fearIntensity').value}/10
+│
+│ 🌧️ Tristesse/Dépression: ${getSeverity(sadnessScore)} (${sadnessScore.toFixed(1)}/10)
+│    - Fréquence: ${document.getElementById('sadnessFrequency').value}/10
+│    - Intensité: ${document.getElementById('sadnessIntensity').value}/10
+│    - Énergie: ${document.getElementById('sadnessEnergy').value}/10
+│    - Type: ${
+        sadnessType === 'normal' ? 'Tristesse normale' :
+        sadnessType === 'reactive' ? 'Dépression réactive' :
+        'Dépression endogène'
+    }
+│
+│ 🧠 Obsessions: ${getSeverity(obsessionScore)} (${obsessionScore.toFixed(1)}/10)
+│    - Fréquence: ${document.getElementById('obsessionFrequency').value}/10
+│    - Interférence: ${document.getElementById('obsessionInterference').value}/10
+└─────────────────────────────────────────
+
+┌─────────────────────────────────────────
+│ MODE DE VIE
+├─────────────────────────────────────────
+│ Qualité du sommeil: ${document.getElementById('sleepQuality').value}/10
+│ Soutien social: ${document.getElementById('socialSupport').value}/10
+│ Stress travail/études: ${document.getElementById('workStress').value}/10
+│ Satisfaction de vie: ${document.getElementById('lifeSatisfaction').value}/10
+│ Pratiques spirituelles: ${
+    prayerFreq === 'never' ? 'Jamais' :
+    prayerFreq === 'sometimes' ? 'Parfois' :
+    prayerFreq === 'regularly' ? 'Régulièrement' :
+    'Très souvent'
+}
+│ Bien-être spirituel: ${document.getElementById('spiritualWellbeing').value}/10
+└─────────────────────────────────────────
+
+══════════════════════════════════════════
+`.trim();
+
+            return text;
+        }
+
+        function copyResults() {
+            const text = generateResultsText();
+            
+            navigator.clipboard.writeText(text).then(() => {
+                showToast('✓ Résumé copié! Vous pouvez maintenant le coller.', 'success');
+                
+                const resultDiv = document.getElementById('shareResult');
+                resultDiv.textContent = text;
+                resultDiv.classList.remove('hidden');
+            }).catch(() => {
+                // Fallback: show text in textarea for manual copy
+                const resultDiv = document.getElementById('shareResult');
+                resultDiv.textContent = text;
+                resultDiv.classList.remove('hidden');
+                showToast('Sélectionnez et copiez le texte ci-dessous', 'info');
+            });
+        }
+
+        function shareResults() {
+            const text = generateResultsText();
+            
+            // Try Web Share API (works on mobile and some browsers)
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Anamnèse Spirituelle - Résultats',
+                    text: text
+                }).then(() => {
+                    showToast('Partagé avec succès!', 'success');
+                }).catch((error) => {
+                    // User cancelled or error - fallback to copy
+                    copyResults();
+                });
+            } else {
+                // Fallback: copy to clipboard
+                copyResults();
+                showToast('Résumé copié! Collez-le dans votre application préférée.', 'success');
+            }
+        }
+
+        function showToast(message, type = 'info') {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = 'toast ' + type + ' show';
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 4000);
+        }
+    </script>
+</body>
+</html>
